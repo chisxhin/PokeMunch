@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PokeMunch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header><h1>PokeMunch</h1></header>
+
+  <section id="picker" class="box" hidden>
+    <h2>Choose your starter!</h2>
+    <div id="starters" class="starters"></div>
+    <button id="cancel-pick" class="small" hidden>Cancel</button>
+  </section>
+
+  <main id="main" hidden>
+    <section class="box pet-card">
+      <div id="pet-art" class="pet-art"></div>
+      <div><strong id="pet-name"></strong><br><span id="pet-status"></span></div>
+    </section>
+    <label class="box toggle">
+      <span>Pet power</span>
+      <input type="checkbox" id="enabled" role="switch">
+      <span class="slider" aria-hidden="true"></span>
+    </label>
+    <section class="box">
+      <button id="block-current" class="wide" disabled>Block this site</button>
+      <button id="open-panel" class="wide">Edit blocklist</button>
+    </section>
+    <button id="switch" class="small">Reset / Switch Starter</button>
+  </main>
+
+  <script src="shared/common.js"></script>
+  <script src="shared/sprites.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

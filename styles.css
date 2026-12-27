@@ -1,0 +1,50 @@
+/* Cozy handheld RPG look for the popup and side panel. */
+:root { --ink: #2b2233; --paper: #fdf6e3; --card: #fffdf5; --accent: #ffd45c; --on: #4f9d4a; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; padding: 12px; color: var(--ink); background: var(--paper);
+  font: 13px/1.4 "Press Start 2P", "Courier New", ui-monospace, monospace;
+}
+body.popup { width: 320px; }
+body.panel { max-width: 420px; margin: 0 auto; }
+header { text-align: center; }
+h1 { font-size: 20px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 2px; }
+h2 { font-size: 14px; margin: 0 0 8px; text-transform: uppercase; }
+.box {
+  display: block; background: var(--card); border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink); padding: 10px; margin: 0 4px 14px 0;
+}
+button, input[type="text"] { font: inherit; color: var(--ink); border: 3px solid var(--ink); padding: 6px 8px; }
+button { background: var(--accent); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; font-weight: bold; }
+button:active:not(:disabled) { translate: 2px 2px; box-shadow: none; }
+button:disabled { background: #ddd; cursor: default; }
+:focus-visible { outline: 3px dashed #3f8fd2; outline-offset: 2px; }
+.small { padding: 2px 6px; font-size: 12px; }
+.wide { width: 100%; margin: 3px 0; overflow-wrap: anywhere; }
+.pet-art { width: 64px; height: 64px; flex: none; image-rendering: pixelated; }
+.pet-card { display: flex; gap: 10px; align-items: center; }
+.starters { display: grid; gap: 10px; margin-bottom: 8px; }
+.starter {
+  display: grid; grid-template-columns: 64px 1fr auto; column-gap: 10px; align-items: center;
+  text-align: left; background: var(--card);
+}
+.starter:hover { background: #fff1b8; }
+.starter .pet-art { grid-row: span 2; }
+.starter .type { color: #fff; background: var(--type); border: 2px solid var(--ink); padding: 0 4px; }
+.starter small { grid-column: 2 / -1; font-weight: normal; }
+.toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 16px; font-weight: bold; position: relative; }
+.toggle input { position: absolute; opacity: 0; }
+.slider { width: 62px; height: 30px; background: #bbb; border: 3px solid var(--ink); position: relative; }
+.slider::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border: 2px solid var(--ink); }
+.toggle input:checked + .slider { background: var(--on); }
+.toggle input:checked + .slider::after { left: 34px; }
+.toggle input:focus-visible + .slider { outline: 3px dashed #3f8fd2; outline-offset: 2px; }
+#add-form { display: flex; gap: 6px; }
+#domain { flex: 1; min-width: 0; background: #fff; }
+#message { min-height: 18px; margin: 6px 0; color: #2f6b2b; }
+#message.bad { color: #b3261e; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 2px dashed #c9bfa5; overflow-wrap: anywhere; }
+.hint { font-size: 11px; margin: 0; opacity: .75; }
